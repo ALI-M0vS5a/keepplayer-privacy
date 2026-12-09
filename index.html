@@ -70,11 +70,9 @@
 <body>
 <main>
   <h1>Privacy Policy for Keep Player</h1>
-  <p class="effective">Effective Date: June 28, 2026</p>
-
-  <p>Keep Player is a media player developed by Ali Moussa. We are committed to protecting your privacy. Keep Player does not operate any servers that collect or store your personal information, and the core media-player functionality works entirely on your device.</p>
-
-  <p>This policy explains the limited data involved when you use the app, including the analytics we use to improve it and the optional Telegram feature.</p>
+  <p class="effective">Effective Date: December 9, 2026</p>
+  <p>Keep Player is a media player developed by Ali Moussa. We are committed to protecting your privacy. Keep Player does not collect or store your personal information on any server, and the core media-player functionality works entirely on your device. The one server we run checks Keep Plus subscriptions with Google Play (section 3) and powers the Keep Plus Ultra AI tools when you use them (section 4); it keeps no content.</p>
+  <p>This policy explains the limited data involved when you use the app, including the analytics we use to improve it, the optional Telegram feature, the online lookups you choose to run, and the Keep Plus subscription.</p>
 
   <h2>1. The core app</h2>
   <p>The standard music, video, and recording features of Keep Player do not collect any personal information. Your media files, recordings, playlists, and settings are stored only on your device. We do not have access to them, and they are never uploaded to us.</p>
@@ -83,51 +81,76 @@
   <p>Keep Player includes an optional feature that lets you connect your Telegram account to stream and sync audio from public Telegram channels. This feature is entirely optional and only becomes active if you choose to log in.</p>
   <p>If you use it:</p>
   <ul>
-    <li>You log in by entering your phone number and a verification code, the same way you would in the official Telegram app.</li>
-    <li>Your phone number and login are sent directly to Telegram's servers to authenticate you. Keep Player does not operate any server of its own, so we never receive, store, or have access to your phone number.</li>
-    <li>Your Telegram session, the list of channels you add, and any audio you stream are stored only locally on your device. Cached audio is managed automatically and can be cleared at any time from the app's settings.</li>
+    <li>You log in by entering your <strong>phone number</strong> and a verification code, the same way you would in the official Telegram app.</li>
+    <li>Your phone number and login are sent <strong>directly to Telegram's servers</strong> to authenticate you. Your Telegram login never passes through our server, so we never receive, store, or have access to your phone number.</li>
+    <li>Your Telegram session, the list of channels you add, and any audio you stream are stored <strong>only locally on your device</strong>. Cached audio is managed automatically and can be cleared at any time from the app's settings.</li>
     <li>If you log out of Telegram within the app, your local Telegram session and synced data are removed from your device.</li>
   </ul>
 
-  <h2>3. Analytics and crash reporting</h2>
+  <h2>3. Keep Plus subscription</h2>
+  <p>Keep Plus is an optional monthly subscription sold through Google Play, in two plans: Pro and Ultra.</p>
+  <ul>
+    <li>Payment is handled entirely by <strong>Google Play</strong>. We never receive or store your card or payment details.</li>
+    <li>To know whether Keep Plus is active, the app asks Google Play for your purchases and keeps the purchase token Google Play returns, and when it was last confirmed, on your device.</li>
+    <li>The app sends that purchase token to our server, which asks Google Play whether the subscription is active and returns a signed confirmation the app keeps on your device. The token identifies the subscription, not you.</li>
+    <li>One subscription can be used on up to three phones. To count them, the app also sends a <strong>one-way hash of your device's Android ID</strong> (the ID itself never leaves your phone) and an <strong>anonymous app id</strong> from Firebase Authentication. For each subscription, the server keeps a fingerprint of the purchase token, those hashed phone ids and the date each was last seen; a phone not seen for 30 days is removed. If Google Play reports that a purchase was refunded or revoked, the server marks it so.</li>
+    <li>These requests carry a Firebase App Check token from Google Play Integrity, which confirms they come from the genuine app. The app also checks on your device whether it has been modified; nothing about that check is sent anywhere.</li>
+    <li>You can cancel or manage the subscription at any time in Google Play.</li>
+  </ul>
+  <p>Google's handling of purchases is covered by Google's Privacy Policy: <a href="https://policies.google.com/privacy" rel="noopener" target="_blank">https://policies.google.com/privacy</a></p>
+
+  <h2>4. Online lookups you start</h2>
+  <p>Some features look things up online, only when you use them. Only what the lookup needs is sent; your files themselves are never uploaded.</p>
+  <ul>
+    <li><strong>Song details and covers</strong> (such as fixing a song's tags or finding a cover) — the song's title, artist or album name is sent to <strong>MusicBrainz</strong> and the <strong>Cover Art Archive</strong>, and artist or album names to <strong>Deezer</strong>, to find matching details and pictures.</li>
+    <li><strong>YouTube search</strong> — when you search a song on YouTube, the search text is sent to <strong>YouTube</strong>, which opens in an in-app browser and is subject to Google's Privacy Policy.</li>
+    <li><strong>Speech features</strong> — transcription and speaker labels run <strong>on your device</strong>; your recordings are not uploaded. The speech models are downloaded once, from <strong>Hugging Face</strong> and Google Play, when you turn these features on.</li>
+    <li><strong>AI tools (Keep Plus Ultra)</strong> — summaries, suggested names, asking a recording a question, and translating a transcript. Only when you use one of them, the recording's <strong>transcript text</strong> (never the audio), and for a question the question itself, goes through our server to <strong>Anthropic's Claude</strong>, which writes the answer and sends it back to your phone. Our server does not keep the text, the question or the answer. Anthropic does not use it to train its models; its handling is covered by Anthropic's Privacy Policy: <a href="https://www.anthropic.com/legal/privacy" rel="noopener" target="_blank">https://www.anthropic.com/legal/privacy</a>. To count your monthly AI allowance, the server keeps, for each subscription (or an <strong>anonymous app id</strong> from Firebase Authentication for the one free summary, not linked to your name or account), how much of the allowance was used each month. Requests carry a Firebase App Check token from Google Play Integrity, which confirms they come from the real app.</li>
+  </ul>
+  <p>As with any web request, these services receive your device's IP address.</p>
+
+  <h2>5. Analytics and crash reporting</h2>
   <p>Keep Player uses Google Firebase services to understand how the app is used and to improve its stability and performance:</p>
   <ul>
     <li><strong>Firebase Analytics</strong> — collects anonymous app-usage and interaction data (such as which features and settings you use), a device-scoped app instance identifier, basic device information, and approximate location derived from your IP address.</li>
     <li><strong>Firebase Crashlytics</strong> — collects crash reports and diagnostic information (such as device state and stack traces) when the app crashes, so we can identify and fix problems.</li>
     <li><strong>Firebase Performance Monitoring</strong> — collects performance and network-timing data to help us improve the app's responsiveness.</li>
   </ul>
-  <p>This data is processed by Google on our behalf and is not used to personally identify you. We do not collect your name, email, contacts, or media content through these services. For details on how Google handles this data, see <a href="https://policies.google.com/privacy" rel="noopener" target="_blank">Google's Privacy Policy</a>.</p>
+  <p>This data is processed by Google on our behalf and is <strong>not used to personally identify you</strong>. We do not collect your name, email, contacts, or media content through these services. For details on how Google handles this data, see Google's Privacy Policy: <a href="https://policies.google.com/privacy" rel="noopener" target="_blank">https://policies.google.com/privacy</a></p>
 
-  <h2>4. Third-party services</h2>
+  <h2>6. Third-party services</h2>
   <p>Keep Player relies on the following third parties:</p>
   <ul>
-    <li><strong>Google Firebase</strong> — for the analytics, crash reporting, and performance monitoring described above.</li>
-    <li><strong>Telegram</strong> — only if you use the optional Telegram feature. Connecting your Telegram account is subject to <a href="https://telegram.org/privacy" rel="noopener" target="_blank">Telegram's own Privacy Policy</a>. Your phone number and login are sent directly to Telegram; Keep Player does not receive or store them.</li>
+    <li><strong>Google Firebase</strong> — for the analytics, crash reporting, and performance monitoring described above, and to run the server behind the Ultra AI tools (Cloud Functions, Authentication, App Check and Firestore).</li>
+    <li><strong>Anthropic</strong> — writes the Ultra AI answers from the transcript text described in section 4.</li>
+    <li><strong>Google Play</strong> — for the Keep Plus subscription and for downloading optional app parts.</li>
+    <li><strong>MusicBrainz, Cover Art Archive, Deezer, YouTube and Hugging Face</strong> — only for the lookups and downloads described in section 4, when you use them.</li>
+    <li><strong>Telegram</strong> — only if you use the optional Telegram feature. Connecting your Telegram account is subject to Telegram's own Privacy Policy (<a href="https://telegram.org/privacy" rel="noopener" target="_blank">https://telegram.org/privacy</a>). Your phone number and login are sent directly to Telegram; Keep Player does not receive or store them.</li>
   </ul>
   <p>We do not use third-party advertising services.</p>
 
-  <h2>5. Permissions</h2>
+  <h2>7. Permissions</h2>
   <p>Keep Player requests only the permissions needed for its features:</p>
   <ul>
     <li><strong>Media and storage</strong> — to find and play your music and video files (on older devices this uses storage permissions).</li>
     <li><strong>Microphone</strong> — for the audio recording feature. Recordings are saved only on your device.</li>
-    <li><strong>Network and Wi-Fi state</strong> — for analytics, crash reporting, and the optional Telegram feature, and to detect whether you are online.</li>
+    <li><strong>Network and Wi-Fi state</strong> — for analytics, crash reporting, the optional Telegram feature and online lookups, and to detect whether you are online.</li>
     <li><strong>Notifications and background playback</strong> — to keep playback running and show media controls in the notification shade.</li>
-    <li><strong>Bluetooth</strong> (and the related location permission that Android requires for Bluetooth scanning) — to detect and connect to Bluetooth headphones and speakers. We do not use this to determine, track, or collect your geographic location.</li>
+    <li><strong>Bluetooth</strong> (and the related location permission that Android requires for Bluetooth scanning) — to detect and connect to Bluetooth headphones and speakers. We do <strong>not</strong> use this to determine, track, or collect your geographic location.</li>
     <li><strong>Phone state</strong> — to pause playback during phone calls and to suggest your country code on the Telegram login screen. We do not read your phone number or call logs.</li>
     <li><strong>Audio and system settings</strong> — for audio effects and to let you set a recording or song as a ringtone.</li>
-    <li><strong>In-app billing</strong> — to offer optional purchases through Google Play. Payments are processed by Google; we do not receive or store your payment details.</li>
+    <li><strong>In-app billing</strong> — to offer the Keep Plus subscription and optional tips through Google Play. Payments are processed by Google; we do not receive or store your payment details.</li>
   </ul>
   <p>We do not request permissions that would unnecessarily compromise your privacy.</p>
 
-  <h2>6. Children's privacy</h2>
+  <h2>8. Children's privacy</h2>
   <p>Keep Player is not directed at children under the age of 13, and we do not knowingly collect personal information from children. If you believe a child has provided us with information, please contact us so we can address it.</p>
 
-  <h2>7. Changes to this Privacy Policy</h2>
+  <h2>9. Changes to this Privacy Policy</h2>
   <p>We reserve the right to update or change this Privacy Policy at any time. Any modifications will be effective immediately upon posting the updated Privacy Policy on this page. We will not individually notify you of changes. You are advised to review this Privacy Policy periodically. Your continued use of the service after changes are posted constitutes your acknowledgment of and consent to the modified policy.</p>
 
-  <h2>8. Contact</h2>
-  <p>Keep Player is developed by Ali Moussa. For any inquiries or questions, please contact <a href="mailto:keepplayer2024@outlook.com">keepplayer2024@outlook.com</a>.</p>
+  <h2>10. Contact</h2>
+  <p>Keep Player is developed by Ali Moussa. For any inquiries or questions, please contact <strong><a href="mailto:keepplayer2024@outlook.com">keepplayer2024@outlook.com</a></strong>.</p>
 
   <footer>
     &copy; 2026 Ali Moussa. All rights reserved.

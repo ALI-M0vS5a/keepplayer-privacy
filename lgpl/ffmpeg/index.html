@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>FFmpeg source — Keep Player</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.65; }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 22px 80px; }
+  code { font-size: 0.92em; }
+  li { margin: 8px 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>FFmpeg in Keep Player</h1>
+  <p>Keep Player's Android app includes FFmpeg, licensed under the GNU Lesser General Public License version 2.1 or later. Under that licence you may modify FFmpeg and relink it into the app's <code>libffmpegJNI.so</code>. This page gives you everything needed to do so.</p>
+  <ul>
+    <li><a href="ffmpeg-n6.0.1.tar.gz">ffmpeg-n6.0.1.tar.gz</a> — FFmpeg source at tag n6.0.1, commit <code>c41ff724ede7da657762d61097e26fac296c53bf</code>, unmodified (SHA-256 <code>98cb563487d6a652067bfb12a4b4f7fb533fc93e278f6a1821008c0b864c387f</code>).</li>
+    <li><a href="build_ffmpeg.sh">build_ffmpeg.sh</a> — the exact script that configures FFmpeg (LGPL only: no <code>--enable-gpl</code>, <code>--enable-nonfree</code> or <code>--enable-version3</code>) and links <code>libffmpegJNI.so</code> for each Android ABI.</li>
+    <li><a href="ffmpeg_jni.cc">ffmpeg_jni.cc</a> — the JNI wrapper linked with it, from AndroidX Media3 tag 1.11.1 (<a href="https://github.com/androidx/media/tree/1.11.1/libraries/decoder_ffmpeg">decoder_ffmpeg</a>), under the <a href="media3-Apache-2.0.txt">Apache License 2.0</a>.</li>
+    <li><a href="ffmpeg-LGPL-2.1.txt">ffmpeg-LGPL-2.1.txt</a> — the licence.</li>
+  </ul>
+  <p>Enabled decoders: vorbis, opus, flac, alac, pcm_mulaw, pcm_alaw, mp3, amrnb, amrwb, aac, ac3, eac3, dca, mlp, truehd (libavcodec, libavutil and libswresample, linked statically).</p>
+  <p>Questions: <a href="mailto:keepplayer2024@outlook.com">keepplayer2024@outlook.com</a>.</p>
+</main>
+</body>
+</html>
